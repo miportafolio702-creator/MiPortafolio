@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Asher Hurtado · Portafolio Radical</title>
+    <!-- Google Fonts + Íconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #03030c;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #f0f2ff;
+            overflow-x: hidden;
+        }
+
+        /* fondo con textura extravagante */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255, 80, 120, 0.08) 0%, rgba(0, 0, 0, 0) 50%),
+                              repeating-linear-gradient(45deg, rgba(255, 100, 150, 0.02) 0px, rgba(255, 100, 150, 0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* contenedor fluido */
+        .container {
+            width: 100%;
+            padding: 0 1.2rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ========== MOBILE FIRST ========== */
+        /* nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.2rem;
+            background: rgba(3, 3, 15, 0.75);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 90, 130, 0.3);
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(125deg, #FFF, #ff90b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: #ff4d6d; background: none; -webkit-background-clip: unset; }
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #e2e6ff;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: #ff809f; }
+
+        /* hero extravagante */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem 0 1.5rem;
+            gap: 2rem;
+        }
+        .hero-left h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #fff, #ffbbd0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .age-tag {
+            display: inline-flex;
+            background: #ff2d5a20;
+            border: 1px solid #ff6b8b50;
+            border-radius: 100px;
+            padding: 0.3rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.8rem 0;
+            backdrop-filter: blur(4px);
+        }
+        .hero-desc {
+            font-size: 1rem;
+            color: #c0c8f0;
+            margin: 1rem 0 1.5rem;
+            line-height: 1.45;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #ff4770, #ff1e4f);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(255, 40, 80, 0.4);
+            transition: 0.2s;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 120, 150, 0.7);
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+        .skill-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1.5rem;
+        }
+        .skill-bubble {
+            background: #0e1122cc;
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 0.5px solid rgba(255, 120, 140, 0.5);
+        }
+
+        /* secciones generales */
+        section {
+            padding: 3rem 0;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 70, 110, 0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: #ffa5bc;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* GALERÍA TÁCTIL - CARDS DE PROYECTOS (LANDING PAGES + VIDEOS) */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+        .project-card {
+            background: rgba(8, 10, 25, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 100, 130, 0.3);
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .project-card:active {
+            transform: scale(0.98);
+        }
+        .clickable-img {
+            cursor: pointer;
+            width: 100%;
+            display: block;
+            position: relative;
+        }
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+            background: #151a2c;
+        }
+        /* fallback color si no carga img */
+        .video-placeholder, .landing-placeholder {
+            background: linear-gradient(145deg, #1d1f35, #0c0f20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            font-size: 3rem;
+            color: #ff6b8a;
+        }
+        .project-info {
+            padding: 1.2rem;
+        }
+        .project-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .project-tag {
+            font-size: 0.7rem;
+            color: #ff8eab;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+        .touch-hint {
+            font-size: 0.7rem;
+            color: #919bcb;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 0.5rem;
+        }
+
+        /* expertise icons row */
+        .expert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin: 1.5rem 0;
+        }
+        .expert-item {
+            background: rgba(255, 70, 110, 0.1);
+            border-radius: 2rem;
+            padding: 0.7rem 1.2rem;
+            text-align: center;
+            flex: 1 0 auto;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(255, 80, 120, 0.5);
+        }
+        .expert-item i {
+            font-size: 1.5rem;
+            color: #ff708e;
+            margin-right: 6px;
+        }
+
+        /* showcase extra: 3 landing images destacadas */
+        .mini-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .gallery-thumb {
+            background: #0d1022;
+            border-radius: 1.2rem;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 120, 150, 0.4);
+            overflow: hidden;
+        }
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-thumb:active {
+            transform: scale(0.96);
+        }
+        .gallery-icon {
+            font-size: 2rem;
+            color: #ff92ae;
+        }
+
+        /* contacto */
+        .contact-block {
+            text-align: center;
+            background: radial-gradient(circle at 30% 10%, #10162a, #02020b);
+            border-radius: 2.5rem;
+            padding: 2rem 1rem;
+            margin-top: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.7rem;
+            color: #7e88b0;
+            border-top: 1px solid rgba(255, 100, 130, 0.2);
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .social-icons a {
+            color: #bfc6f0;
+            font-size: 1.3rem;
+        }
+
+        /* botones táctiles grandes */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .project-img, .video-placeholder {
+                height: 180px;
+            }
+        }
+        /* animación fade-up personal */
+        @keyframes floatGlow {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0px); }
+        }
+        .fade-up {
+            animation: floatGlow 0.6s ease forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">ASHER <span>⎯</span> HURTADO</div>
+    <div class="nav-links">
+        <a href="#work">proyectos</a>
+        <a href="#landings">landings</a>
+        <a href="#contacto">contacto</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- HERO -->
+    <div class="hero fade-up">
+        <div class="hero-left">
+            <div class="age-tag"><i class="far fa-star"></i> 21 años · fuerza creativa</div>
+            <h1>edito, diseño, construyo <span style="color:#ff5e7c;">conversiones</span></h1>
+            <p class="hero-desc">Video editing hipnótico, banners que explotan, flyers con flow, y landing pages que convierten como bestias.</p>
+            <div class="btn-primary" id="scrollToWork" style="width: fit-content;"><i class="fas fa-fingerprint"></i> Toca mi portafolio</div>
+            <div class="skill-bubbles">
+                <span class="skill-bubble"><i class="fab fa-adobe"></i> Premiere / AE</span>
+                <span class="skill-bubble"><i class="fas fa-palette"></i> Photoshop / Ilustra</span>
+                <span class="skill-bubble"><i class="fas fa-code"></i> Landing élite</span>
+                <span class="skill-bubble"><i class="fas fa-film"></i> DaVinci / Color</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROYECTOS PRINCIPALES: VIDEOS + LANDINGS TOCABLES -->
+    <section id="work">
+        <span class="badge fade-up delay-100">✦ MULTIMEDIA PRO</span>
+        <h2 class="fade-up delay-100">toca, mira, <span style="color:#ff6b8f">interactúa</span></h2>
+        <div class="projects-grid">
+            <!-- VIDEO EDITADO 1 -> Redirige a ver el video (YouTube/Vimeo ejemplo) -->
+            <div class="project-card fade-up delay-200">
+                <div class="clickable-img" data-url="https://youtu.be/nTBqt_MOs_M?si=JhY_W1rE97eNTt9c" data-type="video">
+                    <img class="project-img" src="bannerYoutubePesca.png" alt="thumbnail video" style="background:#10121f;">
+                    <div class="video-placeholder" style="display: none;">🎥</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tag"><span><i class="fas fa-video"></i> EDICIÓN DE VIDEO</span> <span>🔥 2.3M views</span></div>
+                    <h3>Así es la Dura Vida De Un Pescador en Alta Mar…</h3>
+                    <p>Segundo día de 7 días, 7 trabajos, y hoy me tocó levantarme a las 2 de la mañana para vivir la experiencia de ser pescador. No te voy a mentir: cuando sonó la alarma pensé seriamente en rendirme ahí mismo. Pero una vez que pisé el puerto, sentí esa mezcla de olor a mar, oscuridad y adrenalina que te despierta más que un café doble.
+
+Salimos antes del amanecer, con las linternas alumbrando las redes y el motor del barco rugiendo en la noche. El trabajo fue duro de verdad: levantar redes llenas de pescado, soportar el frío que cala hasta los huesos y aguantar las olas mientras intentas no marearte. Pero también fue increíblemente real.</strong></p>
+                    <div class="touch-hint"><i class="fas fa-hand-pointer"></i> toca para ver el video</div>
+                </div>
+            </div>
+
+            <!-- VIDEO 2 - otro proyecto de edición -->
+            <div class="project-card fade-up delay-200">
+                <div class="clickable-img" data-url="https://www.tiktok.com/@fergihurtado25/video/7626796106143370514?q=Fergi%20%F0%9F%8C%B8&t=1778689003446" data-type="video">
+                    <img class="project-img" src="videoFergiPeinado.png" alt="video motion">
+                </div>
+                <div class="project-info">
+                    <div class="project-tag"><span><i class="fas fa-magic"></i> MOTION + VFX</span></div>
+                    <h3>Me alise mis crespos 😭</h3>
+                    <p>No van a creer lo que paso al alisarme los crespos, no se si me los dañe, o si me quedaron lindos, ay noooo 😭😭😭</p>
+                    <div class="touch-hint"><i class="fas fa-play-circle"></i> ver demo</div>
+                </div>
+            </div>
+
+            <!-- LANDING PAGE 1 -->
+            <div class="project-card fade-up delay-300">
+                <div class="clickable-img" data-url="" data-type="landing">
+                    <img class="project-img" src="FergiBeautyfull.png" alt="Landing page 1">
+                </div>
+                <div class="project-info">
+                    <div class="project-tag"><span><i class="fas fa-globe"></i> LANDING PAGE</span> <span>full belleza</span></div>
+                    <h3>FergiBeautyfull</h3>
+                    <p>Landing 100% responsive, animaciones cautivadoras, formulario integrado. <strong>Toca imagen y navega al prototipo.</strong></p>
+                    <div class="touch-hint"><i class="fas fa-mobile-alt"></i> live preview</div>
+                </div>
+            </div>
+
+            <!-- LANDING PAGE 2 + BONUS (otra landing) -->
+            <div class="project-card fade-up delay-300">
+                <div class="clickable-img" data-url="" data-type="landing">
+                    <img class="project-img" src="/Aglometal.png" alt="Landing fitness">
+                </div>
+                <div class="project-info">
+                    <div class="project-tag"><span><i class="fas fa-chart-line"></i> Aglometal</span></div>
+                    <h3>Ferreteria Aglometal</h3>
+                    <p>Diseño audaz, secciones fluidas y táctil 100% optimizado para móvil.</p>
+                    <div class="touch-hint"><i class="fas fa-external-link-alt"></i> ver landing completa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE 3 LANDING PAGES EXTRA (imágenes reales) con preview tocable -->
+    <section id="landings">
+        <span class="badge fade-up delay-100">🚀 3 LANDING PAGES ÉLITE</span>
+        <h2 class="fade-up delay-100">diseños que <span style="color:#ff6b8f">convierten</span></h2>
+        <p class="hero-desc" style="margin-bottom: 1rem;">Toca cualquier miniatura y te llevará a ver la landing en acción. Profesionalismo, interacción y belleza.</p>
+        <div class="mini-gallery fade-up delay-200">
+            <div class="gallery-thumb" data-url="https://regal-truffle-4572f6.netlify.app/" data-landing="true">
+                <img src="Aglometal.png" alt="Landing Page de ferreteria Aglometal" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="gallery-thumb" data-url="https://cheery-trifle-bc72af.netlify.app/" data-landing="true">
+                <img src="FergiBeautyfull.png" alt="landing FergiBeautyfull">
+            </div>
+            <div class="gallery-thumb" data-url="https://fanciful-macaron-d7d1ab.netlify.app/" data-landing="true">
+                <img src="/Anderson_Santos_Abogado.png" alt="landing ecommerce">
+            </div>
+        </div>
+        <div class="touch-hint" style="justify-content: center; margin-bottom: 1rem;"><i class="fas fa-fingerprint"></i> Toca cualquier imagen para ver landing page real</div>
+    </section>
+
+    <!-- Banners + Flyers destacados (diseño gráfico) -->
+    <section>
+        <span class="badge fade-up">🎨 DISEÑO EXPLOSIVO</span>
+        <h2 class="fade-up">banners · flyers · identidad</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-scroll" style="font-size: 2rem;"></i><br>Banner Tech Fest</div>
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-music"></i><br>Flyer Afterlife Club</div>
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-ad"></i><br>Banner 3D Neon</div>
+        </div>
+        <div class="expert-grid">
+            <div class="expert-item"><i class="fas fa-video"></i> Edición Pro</div>
+            <div class="expert-item"><i class="fas fa-pen-fancy"></i> Flyers + Branding</div>
+            <div class="expert-item"><i class="fas fa-laptop-code"></i> Landing élite</div>
+        </div>
+    </section>
+
+    <!-- contacto -->
+    <div id="contacto" class="contact-block fade-up">
+        <i class="fas fa-bolt" style="font-size: 2rem; color:#ff748e;"></i>
+        <h3 style="margin: 0.5rem 0;">¿Construimos algo increíble?</h3>
+        <p style="margin-bottom: 1.2rem; font-size: 0.9rem;">Asher Hurtado · 21 años transformando ideas en experiencias digitales.</p>
+        <div class="btn-primary" style="margin-bottom: 1rem; background: #1f2942; box-shadow: none;" id="fakeContact"><i class="fab fa-whatsapp"></i> +57 300 000 0000</div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-behance"></i></a>
+            <a href="#"><i class="fab fa-dribbble"></i></a>
+        </div>
+    </div>
+    <footer>
+        <p>© 2025 Asher Hurtado — edición, diseño gráfico & landing pages de otro nivel</p>
+        <p style="margin-top: 8px;">✨ tocar cualquier proyecto te lleva al contenido real ✨</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // Configuración de enlaces reales para demostración:
+        // Para que el portafolio sea funcional redirigimos a URLs ejemplo (pero podrías cambiarlas por enlaces reales)
+        // Se asigna según data-url y data-type, tanto para project-card como para mini-gallery.
+        
+        // Función para abrir link (landing o video)
+        function openResource(url, type) {
+            if (!url) return;
+            // Si es video pero no es youtube directo? forzamos ventana nueva igual
+            window.open(url, '_blank');
+        }
+        
+        // Configurar todos los elementos con clase .clickable-img (dentro de project-card)
+        const clickableImages = document.querySelectorAll('.clickable-img');
+        clickableImages.forEach(el => {
+            el.addEventListener('click', function(e) {
+                e.stopPropagation();
+                let url = this.getAttribute('data-url');
+                let type = this.getAttribute('data-type') || 'link';
+                if (url) {
+                    openResource(url, type);
+                } else {
+                    // fallback: mostrar alert didáctico
+                    alert("🔗 Demo interactiva: Este landing page / video se abriría en entorno real. Para este portafolio, ingresa tus URLs reales de proyectos.");
+                }
+            });
+            // Añadir efecto táctil
+            el.style.cursor = 'pointer';
+        });
+        
+        // Galería de 3 landings (mini-gallery)
+        const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+        galleryThumbs.forEach(thumb => {
+            thumb.addEventListener('click', function(e) {
+                let url = this.getAttribute('data-url');
+                if (url && url !== '#') {
+                    window.open(url, '_blank');
+                } else {
+                    alert("🌐 Landing page de demostración: Reemplaza este enlace con tu proyecto real. Asher ha construido landings impresionantes.");
+                }
+            });
+            thumb.style.cursor = 'pointer';
+        });
+        
+        // Si alguna imagen de proyecto no carga por placeholders, no afecta - pero usamos placehold.co
+        // para mostrar coherencia visual; también se puede reemplazar con imágenes reales.
+        // Para que las imágenes de la galería sean mas realistas, añadimos atributos src reales pero son placeholders
+        // Si quieres cambiar, solo sustituyes los src.
+        
+        // adicional: botón scroll hacia work
+        const scrollBtn = document.getElementById('scrollToWork');
+        if(scrollBtn) {
+            scrollBtn.addEventListener('click', () => {
+                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // soporte extra: en el hero también mostramos que las imagenes pueden ser reales - pero usamos placeholders con textos cool.
+        // Como extra: mejorar la interacción para que parezca que cada proyecto tiene un link único.
+        // Añadimos URLs personalizables desde consola para que el cliente configure fácil.
+        console.log("✅ Portafolio táctil listo. Reemplaza los data-url por tus enlaces reales de Vimeo/YouTube/Figma/Web.");
+        
+        // PEQUEÑO DETALLE: Para hacer el portafolio hyper real, asignamos textos de ejemplo personalizables.
+        //  pero igual todo funciona tocando.
+        const customUrls = {
+            video1: "https://youtu.be/nTBqt_MOs_M?si=JhY_W1rE97eNTt9c",   // video real de ejemplo
+            video2: "https://www.tiktok.com/@fergihurtado25/video/7626796106143370514?q=Fergi%20%F0%9F%8C%B8&t=1778689003446",
+            landingDemo1: "https://cheery-trifle-bc72af.netlify.app/",
+            landingDemo2: "https://regal-truffle-4572f6.netlify.app/",
+            landingDemo3: "https://fanciful-macaron-d7d1ab.netlify.app/"
+        };
+        // Aplicar a elementos específicos si se desea mejorar:
+        const firstVideo = document.querySelector('.clickable-img[data-type="video"]');
+        if(firstVideo && !firstVideo.getAttribute('data-url') || firstVideo.getAttribute('data-url') === '#') {
+            firstVideo.setAttribute('data-url', customUrls.video1);
+        }
+        const secondVideo = document.querySelectorAll('.clickable-img[data-type="video"]')[1];
+        if(secondVideo) secondVideo.setAttribute('data-url', customUrls.video2);
+        
+        const landingCards = document.querySelectorAll('.clickable-img[data-type="landing"]');
+        if(landingCards.length >= 2) {
+            landingCards[0].setAttribute('data-url', customUrls.landingDemo1);
+            landingCards[1].setAttribute('data-url', customUrls.landingDemo2);
+        }
+        // miniatura galería settear más ejemplos
+        const miniThumbs = document.querySelectorAll('.gallery-thumb');
+        if(miniThumbs.length === 3) {
+            miniThumbs[0].setAttribute('data-url', customUrls.landingDemo1);
+            miniThumbs[1].setAttribute('data-url', customUrls.landingDemo2);
+            miniThumbs[2].setAttribute('data-url', customUrls.landingDemo3);
+        }
+        
+        // Agregar efectos hover tactil moderno
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.99)';
+            }, { passive: true });
+            card.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+    })();
+</script>
+<!-- Nota: Los placeholders se pueden reemplazar por imágenes reales de capturas de tus landing pages y thumbnails de videos reales. 
+     Solo cambia los atributos src de .project-img y .gallery-thumb img para que muestren tus trabajos auténticos.  
+     El diseño es completamente responsive, táctil y extravagante para móviles, con interacciones que demuestran expertise -->
+</body>
+</html>
