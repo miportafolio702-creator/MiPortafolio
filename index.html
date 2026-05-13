@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Asher Hurtado · Portafolio Radical</title>
+    <title>Asher Hurtado · Mi portafolio</title>
     <!-- Google Fonts + Íconos -->
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="/imgFooter.png">
     <style>
         * {
             margin: 0;
@@ -202,11 +203,14 @@
             width: 100%;
             display: block;
             position: relative;
+            background: #0a0c1a;
         }
+        /* Solución para imágenes completas en desktop sin recortes */
         .project-img {
             width: 100%;
-            height: 200px;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
             display: block;
             transition: 0.3s;
             background: #151a2c;
@@ -217,7 +221,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 200px;
+            aspect-ratio: 16 / 9;
+            width: 100%;
             font-size: 3rem;
             color: #ff6b8a;
         }
@@ -269,7 +274,7 @@
             margin-right: 6px;
         }
 
-        /* showcase extra: 3 landing images destacadas */
+        /* showcase extra: 3 landing images destacadas - ahora sin recortes */
         .mini-gallery {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -291,7 +296,9 @@
         .gallery-thumb img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            background: #0a0c1a;
+            transition: transform 0.2s ease;
         }
         .gallery-thumb:active {
             transform: scale(0.96);
@@ -301,14 +308,66 @@
             color: #ff92ae;
         }
 
-        /* contacto */
+        /* NUEVO: Estilos para la sección de contacto con imagen de fondo */
         .contact-block {
             text-align: center;
-            background: radial-gradient(circle at 30% 10%, #10162a, #02020b);
             border-radius: 2.5rem;
-            padding: 2rem 1rem;
+            padding: 2.5rem 1.5rem;
             margin-top: 1rem;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+
+        /* Imagen de fondo para la sección de contacto */
+        .contact-block::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('imgFooter.png'); /* Imagen de fondo elegante (oficina/abstracta) */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+             /* Controla la transparencia para que no opaque el texto */
+            z-index: -2;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Overlay oscuro para mejorar legibilidad */
+        .contact-block::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 10%, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85));
+            backdrop-filter: blur(3px);
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        /* Asegurar que el contenido tenga contraste */
+        .contact-block i, 
+        .contact-block h3, 
+        .contact-block p, 
+        .contact-block .btn-primary, 
+        .contact-block .social-icons a {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Mejora visual para el botón en contacto */
+        .contact-block .btn-primary {
+            background: #ffffffdd;
+            color: #1f2942;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .contact-block .btn-primary i {
+            color: #25D366;
+        }
+        
         footer {
             text-align: center;
             padding: 2rem 1rem;
@@ -325,8 +384,40 @@
         .social-icons a {
             color: #bfc6f0;
             font-size: 1.3rem;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            color: #ff8eab;
+            transform: translateY(-3px);
         }
 
+        /* Optimización de carga: imágenes con lazy loading nativo y tamaños explícitos */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Texto profesional mejorado */
+        .professional-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 500;
+            background: linear-gradient(135deg, #ffffff, #ffd6e2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        .highlight-text {
+            background: linear-gradient(120deg, #ff7b9c, #ff3b6f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
         /* botones táctiles grandes */
         @media (max-width: 480px) {
             .container {
@@ -336,9 +427,35 @@
                 font-size: 1.8rem;
             }
             .project-img, .video-placeholder {
-                height: 180px;
+                aspect-ratio: 16 / 9;
+            }
+            .professional-text {
+                font-size: 1rem;
+            }
+            .contact-block {
+                padding: 1.8rem 1rem;
             }
         }
+
+        /* Para desktop garantizar que las imágenes se vean completas */
+        @media (min-width: 1024px) {
+            .project-img {
+                max-height: 400px;
+                width: auto;
+                margin: 0 auto;
+            }
+            .clickable-img {
+                display: flex;
+                justify-content: center;
+                background: #0a0c1a;
+            }
+            .gallery-thumb img {
+                object-fit: contain;
+                width: 100%;
+                height: auto;
+            }
+        }
+
         /* animación fade-up personal */
         @keyframes floatGlow {
             0% { opacity: 0; transform: translateY(20px); }
@@ -368,35 +485,33 @@
     <div class="hero fade-up">
         <div class="hero-left">
             <div class="age-tag"><i class="far fa-star"></i> 21 años · fuerza creativa</div>
-            <h1>edito, diseño, construyo <span style="color:#ff5e7c;">conversiones</span></h1>
-            <p class="hero-desc">Video editing hipnótico, banners que explotan, flyers con flow, y landing pages que convierten como bestias.</p>
-            <div class="btn-primary" id="scrollToWork" style="width: fit-content;"><i class="fas fa-fingerprint"></i> Toca mi portafolio</div>
+            <h1>Ediccion, diseño, redes <span style="color:#ff5e7c;">y mucho mas!</span></h1>
+            <p class="hero-desc">Resultados que resaltan belleza, Profesionalismo, mejores practicas y tecnologias.</p>
+            <div class="btn-primary" id="scrollToWork" style="width: fit-content;"><i class="fas fa-fingerprint"></i> Mira mi portafolio</div>
             <div class="skill-bubbles">
-                <span class="skill-bubble"><i class="fab fa-adobe"></i> Premiere / AE</span>
-                <span class="skill-bubble"><i class="fas fa-palette"></i> Photoshop / Ilustra</span>
-                <span class="skill-bubble"><i class="fas fa-code"></i> Landing élite</span>
-                <span class="skill-bubble"><i class="fas fa-film"></i> DaVinci / Color</span>
+                <span class="skill-bubble"><i class="fab fa-adobe"></i> Vanilla JS</span>
+                <span class="skill-bubble"><i class="fas fa-palette"></i> Capcut Pro new edictions</span>
+                <span class="skill-bubble"><i class="fas fa-code"></i> Landing Page</span>
+                <span class="skill-bubble"><i class="fas fa-film"></i> Canvas Pro</span>
             </div>
         </div>
     </div>
 
     <!-- PROYECTOS PRINCIPALES: VIDEOS + LANDINGS TOCABLES -->
     <section id="work">
-        <span class="badge fade-up delay-100">✦ MULTIMEDIA PRO</span>
-        <h2 class="fade-up delay-100">toca, mira, <span style="color:#ff6b8f">interactúa</span></h2>
+        <span class="badge fade-up delay-100">Asher Hurtado</span>
+        <h2 class="fade-up delay-100">Algunos de mis <span style="color:#ff6b8f">proyectos</span></h2>
         <div class="projects-grid">
-            <!-- VIDEO EDITADO 1 -> Redirige a ver el video (YouTube/Vimeo ejemplo) -->
+            <!-- VIDEO EDITADO 1 -> Redirige a ver el video -->
             <div class="project-card fade-up delay-200">
                 <div class="clickable-img" data-url="https://youtu.be/nTBqt_MOs_M?si=JhY_W1rE97eNTt9c" data-type="video">
-                    <img class="project-img" src="bannerYoutubePesca.png" alt="thumbnail video" style="background:#10121f;">
+                    <img class="project-img" src="bannerYoutubePesca.png" alt="thumbnail video pescador" loading="lazy" width="640" height="360" style="background:#10121f;">
                     <div class="video-placeholder" style="display: none;">🎥</div>
                 </div>
                 <div class="project-info">
                     <div class="project-tag"><span><i class="fas fa-video"></i> EDICIÓN DE VIDEO</span> <span>🔥 2.3M views</span></div>
                     <h3>Así es la Dura Vida De Un Pescador en Alta Mar…</h3>
-                    <p>Segundo día de 7 días, 7 trabajos, y hoy me tocó levantarme a las 2 de la mañana para vivir la experiencia de ser pescador. No te voy a mentir: cuando sonó la alarma pensé seriamente en rendirme ahí mismo. Pero una vez que pisé el puerto, sentí esa mezcla de olor a mar, oscuridad y adrenalina que te despierta más que un café doble.
-
-Salimos antes del amanecer, con las linternas alumbrando las redes y el motor del barco rugiendo en la noche. El trabajo fue duro de verdad: levantar redes llenas de pescado, soportar el frío que cala hasta los huesos y aguantar las olas mientras intentas no marearte. Pero también fue increíblemente real.</strong></p>
+                    <p>Segundo día de 7 días, 7 trabajos, y hoy me tocó levantarme a las 2 de la mañana para vivir la experiencia de ser pescador. No te voy a mentir: cuando sonó la alarma pensé seriamente en rendirme ahí mismo. Pero una vez que pisé el puerto, sentí esa mezcla de olor a mar, oscuridad y adrenalina que te despierta más que un café doble.</p>
                     <div class="touch-hint"><i class="fas fa-hand-pointer"></i> toca para ver el video</div>
                 </div>
             </div>
@@ -404,7 +519,7 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
             <!-- VIDEO 2 - otro proyecto de edición -->
             <div class="project-card fade-up delay-200">
                 <div class="clickable-img" data-url="https://www.tiktok.com/@fergihurtado25/video/7626796106143370514?q=Fergi%20%F0%9F%8C%B8&t=1778689003446" data-type="video">
-                    <img class="project-img" src="videoFergiPeinado.png" alt="video motion">
+                    <img class="project-img" src="videoFergiPeinado.png" alt="video motion crespos" loading="lazy" width="640" height="360">
                 </div>
                 <div class="project-info">
                     <div class="project-tag"><span><i class="fas fa-magic"></i> MOTION + VFX</span></div>
@@ -417,7 +532,7 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
             <!-- LANDING PAGE 1 -->
             <div class="project-card fade-up delay-300">
                 <div class="clickable-img" data-url="" data-type="landing">
-                    <img class="project-img" src="FergiBeautyfull.png" alt="Landing page 1">
+                    <img class="project-img" src="FergiBeautyfull.png" alt="Landing FergiBeautyfull" loading="lazy" width="640" height="360">
                 </div>
                 <div class="project-info">
                     <div class="project-tag"><span><i class="fas fa-globe"></i> LANDING PAGE</span> <span>full belleza</span></div>
@@ -427,10 +542,10 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
                 </div>
             </div>
 
-            <!-- LANDING PAGE 2 + BONUS (otra landing) -->
+            <!-- LANDING PAGE 2 + BONUS -->
             <div class="project-card fade-up delay-300">
                 <div class="clickable-img" data-url="" data-type="landing">
-                    <img class="project-img" src="/Aglometal.png" alt="Landing fitness">
+                    <img class="project-img" src="Aglometal.png" alt="Landing Aglometal" loading="lazy" width="640" height="360">
                 </div>
                 <div class="project-info">
                     <div class="project-tag"><span><i class="fas fa-chart-line"></i> Aglometal</span></div>
@@ -444,67 +559,62 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
 
     <!-- GALERÍA DE 3 LANDING PAGES EXTRA (imágenes reales) con preview tocable -->
     <section id="landings">
-        <span class="badge fade-up delay-100">🚀 3 LANDING PAGES ÉLITE</span>
-        <h2 class="fade-up delay-100">diseños que <span style="color:#ff6b8f">convierten</span></h2>
+        <span class="badge fade-up delay-100">3 DE MIS LANDING PAGES</span>
+        <h2 class="fade-up delay-100">Algunas de mis <span style="color:#ff6b8f">Landing page</span></h2>
         <p class="hero-desc" style="margin-bottom: 1rem;">Toca cualquier miniatura y te llevará a ver la landing en acción. Profesionalismo, interacción y belleza.</p>
         <div class="mini-gallery fade-up delay-200">
             <div class="gallery-thumb" data-url="https://regal-truffle-4572f6.netlify.app/" data-landing="true">
-                <img src="Aglometal.png" alt="Landing Page de ferreteria Aglometal" style="width:100%; height:100%; object-fit:cover;">
+                <img src="Aglometal.png" alt="Landing Page de ferreteria Aglometal" loading="lazy" width="400" height="300">
             </div>
             <div class="gallery-thumb" data-url="https://cheery-trifle-bc72af.netlify.app/" data-landing="true">
-                <img src="FergiBeautyfull.png" alt="landing FergiBeautyfull">
+                <img src="FergiBeautyfull.png" alt="landing FergiBeautyfull" loading="lazy" width="400" height="300">
             </div>
             <div class="gallery-thumb" data-url="https://fanciful-macaron-d7d1ab.netlify.app/" data-landing="true">
-                <img src="/Anderson_Santos_Abogado.png" alt="landing ecommerce">
+                <img src="Anderson_Santos_Abogado.png" alt="landing ecommerce abogado" loading="lazy" width="400" height="300">
             </div>
         </div>
         <div class="touch-hint" style="justify-content: center; margin-bottom: 1rem;"><i class="fas fa-fingerprint"></i> Toca cualquier imagen para ver landing page real</div>
     </section>
 
-    <!-- Banners + Flyers destacados (diseño gráfico) -->
+    <!-- Banners + Flyers destacados (diseño gráfico) con texto mejorado profesionalmente -->
     <section>
         <span class="badge fade-up">🎨 DISEÑO EXPLOSIVO</span>
-        <h2 class="fade-up">banners · flyers · identidad</h2>
+        <!-- TEXTO MEJORADO: más profesional y persuasivo -->
+        <div class="professional-text fade-up">
+            ✦ <span class="highlight-text">Flyers impactantes</span> · <span class="highlight-text">Banners estratégicos</span> · <span class="highlight-text">Landing pages de alta conversión</span> · <span class="highlight-text">Edición de video con narrativa</span> · <span class="highlight-text">Publicidad que vende</span> ✦
+        </div>
+        <h2 class="fade-up" style="text-align: center; font-size: 1.5rem; line-height: 1.4;">¿Buscas resultados excepcionales?<br>Estás a <span style="color:#ff6b8f; border-bottom: 2px solid #ff6b8f;">un solo clic</span> de la excelencia creativa.</h2>
         <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
-            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-scroll" style="font-size: 2rem;"></i><br>Banner Tech Fest</div>
-            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-music"></i><br>Flyer Afterlife Club</div>
-            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-ad"></i><br>Banner 3D Neon</div>
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-scroll" style="font-size: 2rem;"></i><br>Banners con propósito</div>
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-music"></i><br>Flyers que conectan</div>
+            <div style="background: #0b0f1c; border-radius: 28px; padding: 1rem; flex: 1; text-align: center;"><i class="fas fa-ad"></i><br>Edición profesional</div>
         </div>
         <div class="expert-grid">
-            <div class="expert-item"><i class="fas fa-video"></i> Edición Pro</div>
+            <div class="expert-item"><i class="fas fa-video"></i> Edición de video</div>
             <div class="expert-item"><i class="fas fa-pen-fancy"></i> Flyers + Branding</div>
-            <div class="expert-item"><i class="fas fa-laptop-code"></i> Landing élite</div>
+            <div class="expert-item"><i class="fas fa-laptop-code"></i> Landing Page</div>
         </div>
     </section>
 
-    <!-- contacto -->
+    <!-- contacto CON IMAGEN DE FONDO AGREGADA -->
     <div id="contacto" class="contact-block fade-up">
         <i class="fas fa-bolt" style="font-size: 2rem; color:#ff748e;"></i>
-        <h3 style="margin: 0.5rem 0;">¿Construimos algo increíble?</h3>
+        <h3 style="margin: 0.5rem 0;">¿Construimos algo juntos?</h3>
         <p style="margin-bottom: 1.2rem; font-size: 0.9rem;">Asher Hurtado · 21 años transformando ideas en experiencias digitales.</p>
-        <div class="btn-primary" style="margin-bottom: 1rem; background: #1f2942; box-shadow: none;" id="fakeContact"><i class="fab fa-whatsapp"></i> +57 300 000 0000</div>
+        <div class="btn-primary" style="margin-bottom: 1rem;" id="fakeContact"><i class="fab fa-whatsapp"></i> +57 3181630496</div>
         <div class="social-icons">
             <a href="#"><i class="fab fa-instagram"></i></a>
             <a href="#"><i class="fab fa-behance"></i></a>
             <a href="#"><i class="fab fa-dribbble"></i></a>
         </div>
     </div>
-    <footer>
-        <p>© 2025 Asher Hurtado — edición, diseño gráfico & landing pages de otro nivel</p>
-        <p style="margin-top: 8px;">✨ tocar cualquier proyecto te lleva al contenido real ✨</p>
-    </footer>
 </div>
 
 <script>
     (function() {
-        // Configuración de enlaces reales para demostración:
-        // Para que el portafolio sea funcional redirigimos a URLs ejemplo (pero podrías cambiarlas por enlaces reales)
-        // Se asigna según data-url y data-type, tanto para project-card como para mini-gallery.
-        
         // Función para abrir link (landing o video)
         function openResource(url, type) {
             if (!url) return;
-            // Si es video pero no es youtube directo? forzamos ventana nueva igual
             window.open(url, '_blank');
         }
         
@@ -515,14 +625,12 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
                 e.stopPropagation();
                 let url = this.getAttribute('data-url');
                 let type = this.getAttribute('data-type') || 'link';
-                if (url) {
+                if (url && url !== '#') {
                     openResource(url, type);
                 } else {
-                    // fallback: mostrar alert didáctico
                     alert("🔗 Demo interactiva: Este landing page / video se abriría en entorno real. Para este portafolio, ingresa tus URLs reales de proyectos.");
                 }
             });
-            // Añadir efecto táctil
             el.style.cursor = 'pointer';
         });
         
@@ -540,12 +648,7 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
             thumb.style.cursor = 'pointer';
         });
         
-        // Si alguna imagen de proyecto no carga por placeholders, no afecta - pero usamos placehold.co
-        // para mostrar coherencia visual; también se puede reemplazar con imágenes reales.
-        // Para que las imágenes de la galería sean mas realistas, añadimos atributos src reales pero son placeholders
-        // Si quieres cambiar, solo sustituyes los src.
-        
-        // adicional: botón scroll hacia work
+        // botón scroll hacia work
         const scrollBtn = document.getElementById('scrollToWork');
         if(scrollBtn) {
             scrollBtn.addEventListener('click', () => {
@@ -553,42 +656,46 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
             });
         }
         
-        // soporte extra: en el hero también mostramos que las imagenes pueden ser reales - pero usamos placeholders con textos cool.
-        // Como extra: mejorar la interacción para que parezca que cada proyecto tiene un link único.
-        // Añadimos URLs personalizables desde consola para que el cliente configure fácil.
-        console.log("✅ Portafolio táctil listo. Reemplaza los data-url por tus enlaces reales de Vimeo/YouTube/Figma/Web.");
-        
-        // PEQUEÑO DETALLE: Para hacer el portafolio hyper real, asignamos textos de ejemplo personalizables.
-        //  pero igual todo funciona tocando.
+        // URLs personalizables
         const customUrls = {
-            video1: "https://youtu.be/nTBqt_MOs_M?si=JhY_W1rE97eNTt9c",   // video real de ejemplo
+            video1: "https://youtu.be/nTBqt_MOs_M?si=JhY_W1rE97eNTt9c",
             video2: "https://www.tiktok.com/@fergihurtado25/video/7626796106143370514?q=Fergi%20%F0%9F%8C%B8&t=1778689003446",
             landingDemo1: "https://cheery-trifle-bc72af.netlify.app/",
             landingDemo2: "https://regal-truffle-4572f6.netlify.app/",
             landingDemo3: "https://fanciful-macaron-d7d1ab.netlify.app/"
         };
-        // Aplicar a elementos específicos si se desea mejorar:
+        
+        // Asignar URLs a los elementos si están vacíos
         const firstVideo = document.querySelector('.clickable-img[data-type="video"]');
-        if(firstVideo && !firstVideo.getAttribute('data-url') || firstVideo.getAttribute('data-url') === '#') {
+        if(firstVideo && (!firstVideo.getAttribute('data-url') || firstVideo.getAttribute('data-url') === '#')) {
             firstVideo.setAttribute('data-url', customUrls.video1);
         }
         const secondVideo = document.querySelectorAll('.clickable-img[data-type="video"]')[1];
-        if(secondVideo) secondVideo.setAttribute('data-url', customUrls.video2);
+        if(secondVideo && (!secondVideo.getAttribute('data-url') || secondVideo.getAttribute('data-url') === '#')) {
+            secondVideo.setAttribute('data-url', customUrls.video2);
+        }
         
         const landingCards = document.querySelectorAll('.clickable-img[data-type="landing"]');
         if(landingCards.length >= 2) {
-            landingCards[0].setAttribute('data-url', customUrls.landingDemo1);
-            landingCards[1].setAttribute('data-url', customUrls.landingDemo2);
-        }
-        // miniatura galería settear más ejemplos
-        const miniThumbs = document.querySelectorAll('.gallery-thumb');
-        if(miniThumbs.length === 3) {
-            miniThumbs[0].setAttribute('data-url', customUrls.landingDemo1);
-            miniThumbs[1].setAttribute('data-url', customUrls.landingDemo2);
-            miniThumbs[2].setAttribute('data-url', customUrls.landingDemo3);
+            if(!landingCards[0].getAttribute('data-url') || landingCards[0].getAttribute('data-url') === '') {
+                landingCards[0].setAttribute('data-url', customUrls.landingDemo1);
+            }
+            if(!landingCards[1].getAttribute('data-url') || landingCards[1].getAttribute('data-url') === '') {
+                landingCards[1].setAttribute('data-url', customUrls.landingDemo2);
+            }
         }
         
-        // Agregar efectos hover tactil moderno
+        const miniThumbs = document.querySelectorAll('.gallery-thumb');
+        if(miniThumbs.length === 3) {
+            if(!miniThumbs[0].getAttribute('data-url') || miniThumbs[0].getAttribute('data-url') === '#') 
+                miniThumbs[0].setAttribute('data-url', customUrls.landingDemo2);
+            if(!miniThumbs[1].getAttribute('data-url') || miniThumbs[1].getAttribute('data-url') === '#') 
+                miniThumbs[1].setAttribute('data-url', customUrls.landingDemo1);
+            if(!miniThumbs[2].getAttribute('data-url') || miniThumbs[2].getAttribute('data-url') === '#') 
+                miniThumbs[2].setAttribute('data-url', customUrls.landingDemo3);
+        }
+        
+        // Efectos táctiles
         const cards = document.querySelectorAll('.project-card');
         cards.forEach(card => {
             card.addEventListener('touchstart', function() {
@@ -598,10 +705,22 @@ Salimos antes del amanecer, con las linternas alumbrando las redes y el motor de
                 this.style.transform = '';
             });
         });
+
+        // Manejo de errores de imágenes: si una imagen no carga, mostrar un placeholder sutil
+        const allImages = document.querySelectorAll('img');
+        allImages.forEach(img => {
+            img.addEventListener('error', function() {
+                if(!this.hasAttribute('data-fallback')) {
+                    this.setAttribute('data-fallback', 'true');
+                    this.style.opacity = '0.6';
+                    this.style.background = '#1a1e32';
+                    this.alt = this.alt + ' (placeholder)';
+                }
+            });
+        });
+        
+        console.log("✅ Portafolio inicializado correctamente");
     })();
 </script>
-<!-- Nota: Los placeholders se pueden reemplazar por imágenes reales de capturas de tus landing pages y thumbnails de videos reales. 
-     Solo cambia los atributos src de .project-img y .gallery-thumb img para que muestren tus trabajos auténticos.  
-     El diseño es completamente responsive, táctil y extravagante para móviles, con interacciones que demuestran expertise -->
 </body>
 </html>
